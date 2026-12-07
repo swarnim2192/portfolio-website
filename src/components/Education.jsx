@@ -15,7 +15,7 @@ export default function Education() {
             <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Texas State University</h3>
             <p className="text-slate-600 dark:text-slate-300">B.S. in Computer Science · Minors in Data Analytics & Applied Mathematics</p>
           </div>
-          <span className="text-sm text-slate-500 dark:text-slate-400 sm:whitespace-nowrap">May 2026 • San Marcos, TX</span>
+          <span className="text-sm text-slate-500 dark:text-slate-400 sm:whitespace-nowrap">San Marcos, TX</span>
         </div>
       </article>
     </div>
