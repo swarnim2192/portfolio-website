@@ -1,6 +1,5 @@
 import { track } from "../analytics";
 import { motion } from "framer-motion";
-import Particles from "./Particles";
 import { useState } from "react";
 
 const projects = [
@@ -53,7 +52,6 @@ const item = {
 
 export default function Projects() {
   const [mousePosition, setMousePosition] = useState({ x: 50, y: 50 });
-  const [hoveredIndex, setHoveredIndex] = useState(null);
 
   const handleMouseMove = (e, index) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -63,9 +61,8 @@ export default function Projects() {
   };
 
   return (
-    <div className="relative">
-      <Particles count={25} opacity={0.12} />
-      <div className="relative z-10">
+    <div>
+      <div>
         <h2 className="text-2xl font-bold">Projects</h2>
         <motion.div
           className="mt-8 grid gap-6 md:grid-cols-3"
@@ -78,15 +75,9 @@ export default function Projects() {
             <motion.div
               key={i}
               variants={item}
-              className="group relative overflow-visible border border-slate-200 dark:border-slate-800 rounded-xl bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm hover:border-sky-400/50 transition-all duration-300"
-              onMouseEnter={() => setHoveredIndex(i)}
-              onMouseLeave={() => setHoveredIndex(null)}
+              className="group relative overflow-hidden border border-slate-200 dark:border-white/10 rounded-xl bg-white dark:bg-white/[0.04] hover:border-sky-400/50 hover:shadow-xl transition-colors duration-300"
               onMouseMove={(e) => handleMouseMove(e, i)}
-              whileHover={{ 
-                scale: 1.1,
-                zIndex: 50,
-                boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)"
-              }}
+              whileHover={{ y: -4 }}
               transition={{ duration: 0.3 }}
             >
               {/* Gradient overlay on hover */}
@@ -103,7 +94,7 @@ export default function Projects() {
                   <img
                     src={process.env.PUBLIC_URL + p.image}
                     alt={p.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
                 </div>

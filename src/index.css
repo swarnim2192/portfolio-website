@@ -1,16 +1,15 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 html { scroll-behavior: smooth; }
 
-
-
-html.custom-cursor * {
-  cursor: none !important;
-}
-
-
-/* splash-only tweaks */
-html.splash-active, html.splash-active body {
-  overflow: hidden;
+/* Respect the visitor's "reduce motion" accessibility setting */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

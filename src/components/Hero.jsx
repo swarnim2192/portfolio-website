@@ -1,4 +1,6 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { track } from "../analytics";
+import { RESUME_URL } from "../links";
 import { useEffect, useState } from "react";
 
 export default function Hero() {
@@ -6,7 +8,7 @@ export default function Hero() {
   const item = { hidden:{opacity:0, y:12}, show:{opacity:1, y:0, transition:{duration:0.5, ease:[0.22,1,0.36,1]}} };
 
   const focus = ["Java & Spring Boot","React & Angular","Microservices & Kafka","Cloud: AWS / Azure / GCP","AI-Assisted Development"];
-  const interests = ["Music","Sketching","Football"];
+  const reduceMotion = useReducedMotion();
 
   // Typewriter effect state
   const [displayedText, setDisplayedText] = useState("");
@@ -15,6 +17,7 @@ export default function Hero() {
 
   // Typewriter effect - faster speed (85ms instead of 120ms)
   useEffect(() => {
+    if (reduceMotion) { setDisplayedText(fullText); setShowCursor(false); return; }
     let charIndex = 0;
     const typingSpeed = 85;
 
@@ -29,13 +32,14 @@ export default function Hero() {
     }, typingSpeed);
 
     return () => clearInterval(typeInterval);
-  }, []);
+  }, [reduceMotion]);
 
   // Generate random particles
   const [particles, setParticles] = useState([]);
   
   useEffect(() => {
-    const newParticles = Array.from({ length: 50 }, (_, i) => ({
+    if (reduceMotion) return;
+    const newParticles = Array.from({ length: 24 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
@@ -45,7 +49,7 @@ export default function Hero() {
       opacity: Math.random() * 0.5 + 0.3
     }));
     setParticles(newParticles);
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <div className="relative min-h-screen flex items-center overflow-hidden">
@@ -162,7 +166,7 @@ export default function Hero() {
       >
         <motion.div className="flex justify-center" variants={item}>
           <motion.img
-            src={process.env.PUBLIC_URL + "/profile.jpg"}
+            src={process.env.PUBLIC_URL + "/headshot.jpg"}
             alt="Swarnim Khanal"
             className="w-48 h-48 sm:w-56 sm:h-56 rounded-full object-cover ring-4 ring-sky-400/30 shadow-2xl shadow-sky-500/20"
             loading="eager"
@@ -188,22 +192,16 @@ export default function Hero() {
           Senior Full Stack Software Engineer — Java/Spring Boot, React/Angular, Microservices, AWS/Azure
         </motion.p>
 
-        <motion.div className="mt-8 flex items-center justify-center gap-4" variants={item}>
-          <a href="#projects" className="px-5 py-2.5 rounded-xl bg-sky-500 text-white hover:bg-sky-600 shadow-lg shadow-sky-500/30 transition-all hover:shadow-sky-500/50 hover:scale-105">Explore Projects</a>
-          <a href="#contact" className="px-5 py-2.5 rounded-xl border-2 border-sky-400/50 text-white hover:bg-sky-400/10 backdrop-blur-sm transition-all hover:border-sky-400">Contact Me</a>
+        <motion.div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4" variants={item}>
+          <a href={RESUME_URL} download onClick={() => track("resume_download", { location: "hero" })} className="px-5 py-2.5 rounded-xl bg-sky-500 text-white font-medium hover:bg-sky-600 shadow-lg shadow-sky-500/30 transition-colors">Download Resume</a>
+          <a href="#experience" className="px-5 py-2.5 rounded-xl border-2 border-sky-400/50 text-white hover:bg-sky-400/10 transition-colors hover:border-sky-400">View Experience</a>
+          <a href="#contact" className="px-5 py-2.5 rounded-xl border-2 border-white/20 text-white hover:bg-white/10 transition-colors">Contact Me</a>
         </motion.div>
 
         <motion.div className="mt-12 space-y-4" variants={wrap} initial="hidden" whileInView="show" viewport={{ once:true, amount:0.25 }}>
           <motion.div className="flex flex-wrap justify-center gap-2" variants={wrap}>
             {focus.map(t => (
               <motion.span key={t} variants={item} whileHover={{ scale: 1.06 }} className="text-sm px-3 py-1.5 rounded-full border border-sky-400/40 bg-slate-900/60 backdrop-blur-md text-white shadow-lg">
-                {t}
-              </motion.span>
-            ))}
-          </motion.div>
-          <motion.div className="flex flex-wrap justify-center gap-2" variants={wrap}>
-            {interests.map(t => (
-              <motion.span key={t} variants={item} whileHover={{ scale: 1.06 }} className="text-xs px-2.5 py-1 rounded-full border border-slate-600/50 text-slate-300 backdrop-blur-sm bg-slate-900/30">
                 {t}
               </motion.span>
             ))}

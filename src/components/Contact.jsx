@@ -1,19 +1,31 @@
 import { track } from "../analytics";
-import Particles from "./Particles";
+import { EMAIL, LINKEDIN, GITHUB, RESUME_URL } from "../links";
+
+const btn = "inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-sky-400";
 
 export default function Contact() {
   return (
-    <div className="relative">
-      <Particles count={20} opacity={0.15} />
-      <div className="relative z-10 max-w-xl">
-        <h2 className="text-2xl font-bold">Contact</h2>
-        <p className="mt-3 text-slate-600 dark:text-slate-300">Want to collaborate or chat? Send an email and I'll get back soon.</p>
-        <form className="mt-6 grid gap-3" onSubmit={(e) => { e.preventDefault(); track("contact_submit",{location:"contact_section"}); alert("Thanks! This demo form doesn't send yet."); }}>
-          <input className="rounded-lg px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm" placeholder="Your name" required />
-          <input type="email" className="rounded-lg px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm" placeholder="Your email" required />
-          <textarea rows="4" className="rounded-lg px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm" placeholder="Message" required />
-          <button className="mt-2 px-4 py-2 rounded-lg bg-sky-600 text-white hover:bg-sky-700 transition-colors">Send</button>
-        </form>
+    <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04] p-8 sm:p-10 text-center">
+      <h2 className="text-2xl sm:text-3xl font-bold">Let's work together</h2>
+      <p className="mt-3 max-w-2xl mx-auto text-slate-600 dark:text-slate-300">
+        I'm open to senior full stack and backend engineering roles. The fastest way to reach me is email, and I usually reply within a day.
+      </p>
+      <a
+        href={`mailto:${EMAIL}`}
+        onClick={() => track("contact_click", { method: "email" })}
+        className="mt-6 inline-block text-lg font-semibold text-sky-600 dark:text-sky-400 hover:underline"
+      >
+        {EMAIL}
+      </a>
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a href={`mailto:${EMAIL}`} onClick={() => track("contact_click", { method: "email_button" })}
+          className={`${btn} bg-sky-500 text-white hover:bg-sky-600`}>Email me</a>
+        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" onClick={() => track("contact_click", { method: "linkedin" })}
+          className={`${btn} border border-slate-300 dark:border-slate-600 hover:border-sky-400`}>LinkedIn</a>
+        <a href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track("contact_click", { method: "github" })}
+          className={`${btn} border border-slate-300 dark:border-slate-600 hover:border-sky-400`}>GitHub</a>
+        <a href={RESUME_URL} download onClick={() => track("resume_download", { location: "contact" })}
+          className={`${btn} border border-slate-300 dark:border-slate-600 hover:border-sky-400`}>Download Resume</a>
       </div>
     </div>
   );
