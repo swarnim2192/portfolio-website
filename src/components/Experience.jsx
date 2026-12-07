@@ -7,6 +7,7 @@ import { track } from "../analytics";
 const exp = [
   {
     title: "Humana",
+    initials: "H",
     role: "Full Stack Java Developer",
     location: "Louisville, KY (Remote)",
     date: "May 2024 – Present",
@@ -31,6 +32,7 @@ const exp = [
   },
   {
     title: "Best Buy",
+    initials: "BB",
     role: "Full Stack Java Developer",
     location: "Minneapolis, MN (Remote)",
     date: "Feb 2022 – Apr 2024",
@@ -63,43 +65,53 @@ function Rich({ text }) {
 const list = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.08 } } };
 const item = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.35 } } };
 
-function Job({ e }) {
+function Job({ e, last }) {
   const [open, setOpen] = useState(false);
   const visible = open ? e.points : e.points.slice(0, e.highlights);
   const hidden = e.points.length - e.highlights;
 
   return (
-    <motion.article
-      variants={item}
-      className="rounded-2xl border border-slate-200 dark:border-white/10 p-6 bg-white dark:bg-white/[0.04] shadow-sm hover:border-sky-400/40 transition-colors"
-    >
+    <motion.li variants={item} className="relative pl-14 sm:pl-20">
+      {/* Timeline line and marker */}
+      {!last && <span aria-hidden="true" className="absolute left-[1.15rem] sm:left-[1.65rem] top-12 bottom-[-2rem] w-px bg-gradient-to-b from-sky-500/60 to-slate-700/40" />}
+      <span aria-hidden="true"
+        className="absolute left-0 top-1 flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-xl border border-sky-400/40 bg-slate-900 text-sm sm:text-base font-bold text-sky-300">
+        {e.initials}
+      </span>
+
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
         <div>
-          <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{e.title}</h3>
-          <p className="italic text-slate-600 dark:text-slate-300">{e.role}</p>
+          <h3 className="text-xl font-semibold text-slate-900 dark:text-white">{e.title}</h3>
+          <p className="text-slate-600 dark:text-slate-300">{e.role}</p>
         </div>
-        <div className="text-sm text-slate-500 dark:text-slate-400 sm:whitespace-nowrap">{e.location} • {e.date}</div>
+        <div className="text-sm text-slate-500 dark:text-slate-400 sm:whitespace-nowrap sm:text-right">
+          <div className="font-medium text-slate-300">{e.date}</div>
+          <div>{e.location}</div>
+        </div>
       </div>
-      {e.project && (
-        <p className="mt-3 font-medium text-sky-600 dark:text-sky-400">Project: {e.project}</p>
-      )}
-      {e.summary && (
-        <p className="mt-1 mb-3 text-sm italic text-slate-500 dark:text-slate-400">{e.summary}</p>
-      )}
-      <ul className="list-disc pl-5 space-y-1.5 text-slate-600 dark:text-slate-300">
-        {visible.map(p => (<li key={p}><Rich text={p} /></li>))}
-      </ul>
-      {hidden > 0 && (
-        <button
-          type="button"
-          onClick={() => { setOpen(!open); if (!open) track("experience_expand", { company: e.title }); }}
-          aria-expanded={open}
-          className="mt-4 text-sm font-medium text-sky-600 dark:text-sky-400 hover:underline focus-visible:outline-2 focus-visible:outline-sky-400"
-        >
-          {open ? "Show less" : `Show ${hidden} more`}
-        </button>
-      )}
-    </motion.article>
+
+      <div className="mt-4 -ml-14 sm:ml-0 rounded-2xl border border-slate-200 dark:border-white/10 p-5 sm:p-6 bg-white dark:bg-white/[0.03]">
+        {e.project && (
+          <p className="font-medium text-sky-600 dark:text-sky-400">Project: {e.project}</p>
+        )}
+        {e.summary && (
+          <p className="mt-1 mb-3 text-sm italic text-slate-500 dark:text-slate-400">{e.summary}</p>
+        )}
+        <ul className="list-disc pl-5 space-y-1.5 text-slate-600 dark:text-slate-300 marker:text-sky-500">
+          {visible.map(p => (<li key={p}><Rich text={p} /></li>))}
+        </ul>
+        {hidden > 0 && (
+          <button
+            type="button"
+            onClick={() => { setOpen(!open); if (!open) track("experience_expand", { company: e.title }); }}
+            aria-expanded={open}
+            className="mt-4 text-sm font-medium text-sky-600 dark:text-sky-400 hover:underline focus-visible:outline-2 focus-visible:outline-sky-400"
+          >
+            {open ? "Show less" : `Show ${hidden} more`}
+          </button>
+        )}
+      </div>
+    </motion.li>
   );
 }
 
@@ -107,9 +119,9 @@ export default function Experience() {
   return (
     <div>
       <h2 className="text-2xl font-bold">Experience</h2>
-      <motion.div className="mt-6 space-y-6" variants={list} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }}>
-        {exp.map(e => <Job key={e.title} e={e} />)}
-      </motion.div>
+      <motion.ol className="mt-8 space-y-12" variants={list} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.05 }}>
+        {exp.map((e, i) => <Job key={e.title} e={e} last={i === exp.length - 1} />)}
+      </motion.ol>
     </div>
   );
 }

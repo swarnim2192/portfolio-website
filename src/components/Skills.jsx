@@ -2,7 +2,20 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { track } from "../analytics";
 
-const core = ["Java", "Spring Boot", "React", "Angular", "TypeScript", "Microservices", "Apache Kafka", "PostgreSQL", "AWS", "Azure", "Docker", "Kubernetes"];
+const core = [
+  ["Java", "java"], ["Spring Boot", "spring"], ["React", "react"], ["Angular", "angular"],
+  ["TypeScript", "typescript"], ["Microservices", null], ["Apache Kafka", "apachekafka"], ["PostgreSQL", "postgresql"],
+  ["AWS", "aws"], ["Azure", "azure"], ["Docker", "docker"], ["Kubernetes", "kubernetes"],
+];
+
+function MicroservicesIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="#0ea5e9" strokeWidth="1.8" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="8.5" y="14" width="7" height="7" rx="1.5" /><path d="M6.5 10v2h11v-2M12 12v2" />
+    </svg>
+  );
+}
 
 const skills = {
   "Languages": ["Java (21/17/11)", "Python (3.12)", "JavaScript", "TypeScript", "SQL", "PL/SQL"],
@@ -28,14 +41,19 @@ export default function Skills() {
       <h2 className="text-2xl font-bold">Skills</h2>
 
       <h3 className="mt-6 text-lg font-semibold text-sky-600 dark:text-sky-400">Core stack</h3>
-      <motion.div className="mt-3 flex flex-wrap gap-2.5" variants={container} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
-        {core.map(skill => (
-          <motion.span key={skill} variants={item}
-            className="px-4 py-2 rounded-xl border border-sky-400/40 bg-sky-50 dark:bg-sky-500/10 text-slate-900 dark:text-white font-medium">
-            {skill}
-          </motion.span>
+      <motion.ul className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" variants={container} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
+        {core.map(([name, icon]) => (
+          <motion.li key={name} variants={item}
+            className="flex items-center gap-3 px-3 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] hover:border-sky-400/50 transition-colors">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white p-1.5">
+              {icon
+                ? <img src={`${process.env.PUBLIC_URL}/icons/${icon}.svg`} alt="" width="24" height="24" className="w-6 h-6 object-contain" loading="lazy" />
+                : <MicroservicesIcon />}
+            </span>
+            <span className="text-sm font-medium text-slate-900 dark:text-white">{name}</span>
+          </motion.li>
         ))}
-      </motion.div>
+      </motion.ul>
 
       <button
         type="button"

@@ -19,7 +19,7 @@ export default function Contact() {
       </a>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <a href={`mailto:${EMAIL}`} onClick={() => track("contact_click", { method: "email_button" })}
-          className={`${btn} bg-sky-500 text-white hover:bg-sky-600`}>Email me</a>
+          className={`${btn} bg-sky-400 text-slate-950 hover:bg-sky-300`}>Email me</a>
         <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" onClick={() => track("contact_click", { method: "linkedin" })}
           className={`${btn} border border-slate-300 dark:border-slate-600 hover:border-sky-400`}>LinkedIn</a>
         <a href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => track("contact_click", { method: "github" })}

@@ -4,6 +4,7 @@ import { RESUME_URL } from '../links';
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,6 +41,7 @@ export default function Navbar() {
 
   const handleNavClick = (e, sectionId) => {
     e.preventDefault();
+    setMenuOpen(false);
     const section = document.getElementById(sectionId);
     if (section) {
       const navbarHeight = 100;
@@ -59,7 +61,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="fixed top-5 left-1/2 -translate-x-1/2 w-[90%] max-w-6xl z-50 px-6 py-4 backdrop-blur-[20px] border border-white/20 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.4)] bg-slate-950/60">
+    <nav className="fixed top-5 left-1/2 -translate-x-1/2 w-[90%] max-w-6xl z-50 px-6 py-4 backdrop-blur-[20px] border border-white/20 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] bg-slate-950/60">
       <div className="flex items-center justify-between">
         {/* Logo */}
         <a 
@@ -92,34 +94,48 @@ export default function Navbar() {
               href={RESUME_URL}
               download
               onClick={() => track('resume_download', { location: 'navbar' })}
-              className="px-4 py-2 rounded-full text-sm font-semibold bg-sky-500 text-white hover:bg-sky-600 transition-colors focus-visible:outline-2 focus-visible:outline-sky-400 focus-visible:outline-offset-2"
+              className="px-4 py-2 rounded-full text-sm font-semibold bg-sky-400 text-slate-950 hover:bg-sky-300 transition-colors focus-visible:outline-2 focus-visible:outline-sky-400 focus-visible:outline-offset-2"
             >
               Resume
             </a>
           </li>
         </ul>
-        <a
-          href={RESUME_URL}
-          download
-          onClick={() => track('resume_download', { location: 'navbar_mobile' })}
-          className="md:hidden px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-500 text-white"
-        >
-          Resume
-        </a>
+        <div className="md:hidden flex items-center gap-2">
+          <a
+            href={RESUME_URL}
+            download
+            onClick={() => track('resume_download', { location: 'navbar_mobile' })}
+            className="px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-400 text-slate-950"
+          >
+            Resume
+          </a>
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            className="p-2 rounded-full text-slate-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-sky-400"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              {menuOpen
+                ? (<><path d="M6 6l12 12" /><path d="M18 6L6 18" /></>)
+                : (<><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></>)}
+            </svg>
+          </button>
+        </div>
       </div>
 
       {/* Mobile Navigation */}
-      <div className="md:hidden mt-4 pt-4 border-t border-white/10">
-        <ul className="flex flex-wrap gap-2 justify-center">
+      {menuOpen && (
+        <ul id="mobile-menu" className="md:hidden mt-3 pt-3 border-t border-white/10 flex flex-col gap-1">
           {navLinks.map((link) => (
             <li key={link.id}>
               <a
                 href={`#${link.id}`}
                 onClick={(e) => handleNavClick(e, link.id)}
-                className={`inline-block px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 active:scale-95 outline-none focus:outline-none focus-visible:outline-2 focus-visible:outline-sky-400 ${
-                  activeSection === link.id
-                    ? 'bg-gradient-to-r from-sky-500/30 to-blue-600/30 text-white shadow-md border border-sky-400/30 scale-105'
-                    : 'text-slate-300 bg-white/10 hover:bg-white/20 hover:shadow-[0_0_10px_rgba(56,189,248,0.3)] hover:border hover:border-sky-400/30'
+                className={`block px-4 py-2 rounded-xl text-sm font-medium ${
+                  activeSection === link.id ? 'bg-sky-500/20 text-white' : 'text-slate-300 hover:bg-white/10'
                 }`}
               >
                 {link.label}
@@ -127,7 +143,7 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-      </div>
+      )}
     </nav>
   );
 }

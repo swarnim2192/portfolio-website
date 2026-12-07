@@ -1,213 +1,109 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { track } from "../analytics";
 import { RESUME_URL } from "../links";
-import { useEffect, useState } from "react";
+
+const stats = [
+  { value: "~5 yrs", label: "Building enterprise web apps" },
+  { value: "1M+", label: "API requests per day served" },
+  { value: "3M+", label: "Events per day processed" },
+  { value: "8 teams", label: "On the platform I built" },
+];
+
+const wrap = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.08 } } };
+const item = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } } };
 
 export default function Hero() {
-  const wrap = { hidden:{opacity:0}, show:{opacity:1, transition:{staggerChildren:0.08}} };
-  const item = { hidden:{opacity:0, y:12}, show:{opacity:1, y:0, transition:{duration:0.5, ease:[0.22,1,0.36,1]}} };
-
-  const focus = ["Java & Spring Boot","React & Angular","Microservices & Kafka","Cloud: AWS / Azure / GCP","AI-Assisted Development"];
-  const reduceMotion = useReducedMotion();
-
-  // Typewriter effect state
-  const [displayedText, setDisplayedText] = useState("");
-  const fullText = "Swarnim Khanal";
-  const [showCursor, setShowCursor] = useState(true);
-
-  // Typewriter effect - faster speed (85ms instead of 120ms)
-  useEffect(() => {
-    if (reduceMotion) { setDisplayedText(fullText); setShowCursor(false); return; }
-    let charIndex = 0;
-    const typingSpeed = 85;
-
-    const typeInterval = setInterval(() => {
-      if (charIndex < fullText.length) {
-        setDisplayedText(fullText.substring(0, charIndex + 1));
-        charIndex++;
-      } else {
-        clearInterval(typeInterval);
-        setTimeout(() => setShowCursor(false), 500);
-      }
-    }, typingSpeed);
-
-    return () => clearInterval(typeInterval);
-  }, [reduceMotion]);
-
-  // Generate random particles
-  const [particles, setParticles] = useState([]);
-  
-  useEffect(() => {
-    if (reduceMotion) return;
-    const newParticles = Array.from({ length: 24 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 4 + 2,
-      duration: Math.random() * 20 + 10,
-      delay: Math.random() * 5,
-      opacity: Math.random() * 0.5 + 0.3
-    }));
-    setParticles(newParticles);
-  }, [reduceMotion]);
-
   return (
-    <div className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Aurora Background */}
-      <div className="absolute inset-0" style={{ zIndex: 0 }}>
-        {/* Dark base with gradient */}
-        <div 
-          className="absolute inset-0" 
-          style={{ 
-            background: 'radial-gradient(ellipse 80% 80% at 50% -20%, rgba(120, 119, 198, 0.3), transparent), linear-gradient(to bottom, #000428, #004e92)'
-          }} 
-        />
-        
-        {/* Aurora orb 1 - Blue */}
-        <div 
-          className="absolute animate-pulse"
+    <div className="relative overflow-hidden bg-slate-950">
+      {/* Calm background: one blue glow over a faint dot grid */}
+      <div aria-hidden="true" className="absolute inset-0">
+        <div
+          className="absolute inset-0 opacity-[0.35]"
           style={{
-            top: '-10%',
-            left: '10%',
-            width: '800px',
-            height: '800px',
-            background: 'radial-gradient(circle, rgba(59,130,246,0.5) 0%, rgba(59,130,246,0.2) 30%, transparent 70%)',
-            filter: 'blur(100px)',
-            animation: 'pulse 4s ease-in-out infinite',
+            backgroundImage: "radial-gradient(rgba(148,163,184,0.35) 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+            maskImage: "radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 100%)",
+            WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 100%)",
           }}
         />
-        
-        {/* Aurora orb 2 - Purple */}
-        <div 
-          className="absolute"
-          style={{
-            top: '10%',
-            right: '10%',
-            width: '700px',
-            height: '700px',
-            background: 'radial-gradient(circle, rgba(168,85,247,0.5) 0%, rgba(168,85,247,0.2) 30%, transparent 70%)',
-            filter: 'blur(100px)',
-            animation: 'pulse 5s ease-in-out infinite',
-            animationDelay: '1s',
-          }}
-        />
-        
-        {/* Aurora orb 3 - Cyan */}
-        <div 
-          className="absolute"
-          style={{
-            bottom: '10%',
-            left: '30%',
-            width: '750px',
-            height: '750px',
-            background: 'radial-gradient(circle, rgba(34,211,238,0.4) 0%, rgba(34,211,238,0.15) 30%, transparent 70%)',
-            filter: 'blur(100px)',
-            animation: 'pulse 6s ease-in-out infinite',
-            animationDelay: '2s',
-          }}
-        />
-        
-        {/* Aurora orb 4 - Pink accent */}
-        <div 
-          className="absolute"
-          style={{
-            top: '50%',
-            right: '30%',
-            width: '600px',
-            height: '600px',
-            background: 'radial-gradient(circle, rgba(236,72,153,0.3) 0%, rgba(236,72,153,0.1) 30%, transparent 70%)',
-            filter: 'blur(100px)',
-            animation: 'pulse 7s ease-in-out infinite',
-            animationDelay: '3s',
-          }}
-        />
-        
-        {/* Floating Particles */}
-        {particles.map((particle) => (
-          <motion.div
-            key={particle.id}
-            className="absolute rounded-full bg-white"
-            style={{
-              left: `${particle.x}%`,
-              top: `${particle.y}%`,
-              width: `${particle.size}px`,
-              height: `${particle.size}px`,
-              opacity: particle.opacity,
-            }}
-            animate={{
-              y: [0, -100, 0],
-              x: [0, Math.sin(particle.id) * 50, 0],
-              opacity: [particle.opacity, particle.opacity * 0.3, particle.opacity],
-            }}
-            transition={{
-              duration: particle.duration,
-              repeat: Infinity,
-              delay: particle.delay,
-              ease: "easeInOut",
-            }}
-          />
-        ))}
-        
-        {/* Overlay for depth */}
-        <div 
-          className="absolute inset-0" 
-          style={{ 
-            background: 'linear-gradient(to bottom, transparent 0%, rgba(0,4,40,0.3) 100%)'
-          }} 
+        <div
+          className="absolute -top-40 left-1/2 -translate-x-1/2 w-[70rem] h-[40rem] rounded-full"
+          style={{ background: "radial-gradient(closest-side, rgba(14,165,233,0.28), transparent)" }}
         />
       </div>
 
-      <motion.div 
-        className="relative w-full py-24 sm:py-32 text-center px-4" 
-        style={{ zIndex: 10 }}
-        variants={wrap} 
-        initial="hidden" 
-        animate="show"
-      >
-        <motion.div className="flex justify-center" variants={item}>
-          <motion.img
-            src={process.env.PUBLIC_URL + "/headshot.jpg"}
-            alt="Swarnim Khanal"
-            className="w-48 h-48 sm:w-56 sm:h-56 rounded-full object-cover ring-4 ring-sky-400/30 shadow-2xl shadow-sky-500/20"
-            loading="eager"
-            decoding="async"
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-          />
-        </motion.div>
+      <div className="relative max-w-6xl mx-auto px-4 pt-40 pb-16 sm:pt-44 sm:pb-20">
+        <motion.div className="grid md:grid-cols-[1.4fr_1fr] gap-12 items-center" variants={wrap} initial={false} animate="show">
+          {/* Text */}
+          <div className="text-center md:text-left order-2 md:order-1">
+            <motion.div variants={item}
+              className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-sm text-emerald-300">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              Open to senior full stack roles · Remote / US
+            </motion.div>
 
-        <motion.p className="mt-6 text-sm uppercase tracking-widest text-sky-300/80" variants={item}>Portfolio</motion.p>
-        
-        {/* Typewriter Name */}
-        <motion.h1 
-          className="mt-3 text-4xl sm:text-6xl font-extrabold tracking-tight text-white drop-shadow-lg min-h-[4rem]" 
-          variants={item}
-        >
-          {displayedText}
-          {showCursor && <span className="inline-block w-1 h-12 sm:h-16 bg-sky-400 ml-1 animate-pulse" style={{ verticalAlign: 'middle' }}></span>}
-        </motion.h1>
-        
-        <motion.p className="mt-4 text-lg text-slate-200 max-w-2xl mx-auto" variants={item}>
-          Senior Full Stack Software Engineer — Java/Spring Boot, React/Angular, Microservices, AWS/Azure
-        </motion.p>
+            <motion.h1 variants={item} className="mt-5 text-4xl sm:text-6xl font-extrabold tracking-tight text-white">
+              Swarnim Khanal
+            </motion.h1>
+            <motion.p variants={item} className="mt-3 text-xl sm:text-2xl font-medium text-sky-300">
+              Senior Full Stack Software Engineer
+            </motion.p>
+            <motion.p variants={item} className="mt-4 max-w-xl mx-auto md:mx-0 text-slate-300 leading-relaxed">
+              I build cloud-native Java and Spring Boot microservices and modern React and Angular front ends for
+              enterprise platforms, most recently modernizing health plan systems at Humana.
+            </motion.p>
 
-        <motion.div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4" variants={item}>
-          <a href={RESUME_URL} download onClick={() => track("resume_download", { location: "hero" })} className="px-5 py-2.5 rounded-xl bg-sky-500 text-white font-medium hover:bg-sky-600 shadow-lg shadow-sky-500/30 transition-colors">Download Resume</a>
-          <a href="#experience" className="px-5 py-2.5 rounded-xl border-2 border-sky-400/50 text-white hover:bg-sky-400/10 transition-colors hover:border-sky-400">View Experience</a>
-          <a href="#contact" className="px-5 py-2.5 rounded-xl border-2 border-white/20 text-white hover:bg-white/10 transition-colors">Contact Me</a>
-        </motion.div>
+            <motion.div variants={item} className="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <a href={RESUME_URL} download onClick={() => track("resume_download", { location: "hero" })}
+                className="px-5 py-2.5 rounded-xl bg-sky-400 text-slate-950 font-medium hover:bg-sky-300 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">
+                Download Resume
+              </a>
+              <a href="#experience"
+                className="px-5 py-2.5 rounded-xl border border-slate-600 text-white hover:border-sky-400 hover:bg-white/5 transition-colors">
+                View Experience
+              </a>
+              <a href="#contact"
+                className="px-5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-colors">
+                Contact Me →
+              </a>
+            </motion.div>
+          </div>
 
-        <motion.div className="mt-12 space-y-4" variants={wrap} initial="hidden" whileInView="show" viewport={{ once:true, amount:0.25 }}>
-          <motion.div className="flex flex-wrap justify-center gap-2" variants={wrap}>
-            {focus.map(t => (
-              <motion.span key={t} variants={item} whileHover={{ scale: 1.06 }} className="text-sm px-3 py-1.5 rounded-full border border-sky-400/40 bg-slate-900/60 backdrop-blur-md text-white shadow-lg">
-                {t}
-              </motion.span>
-            ))}
+          {/* Photo */}
+          <motion.div variants={item} className="order-1 md:order-2 flex justify-center md:justify-end">
+            <div className="relative">
+              <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-sky-500/40 to-transparent blur-xl" />
+              <img
+                src={process.env.PUBLIC_URL + "/headshot.webp"}
+                fetchPriority="high"
+                alt="Swarnim Khanal"
+                width="320"
+                height="320"
+                className="relative w-52 h-52 sm:w-72 sm:h-72 rounded-[2rem] object-cover ring-1 ring-white/15 shadow-2xl"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
           </motion.div>
         </motion.div>
-      </motion.div>
+
+        {/* Impact numbers */}
+        <motion.dl
+          className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10"
+          variants={wrap} initial={false} animate="show"
+        >
+          {stats.map(s => (
+            <motion.div key={s.label} variants={item} className="bg-slate-950/90 px-5 py-5 text-center md:text-left">
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="text-2xl sm:text-3xl font-bold text-white">{s.value}</dd>
+              <dd className="mt-1 text-sm text-slate-400">{s.label}</dd>
+            </motion.div>
+          ))}
+        </motion.dl>
+      </div>
     </div>
   );
 }
