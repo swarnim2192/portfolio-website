@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="flex gap-4">
           <a href="https://github.com/swarnim2192" onClick={() => track("social_click",{network:"github"})} className="hover:text-sky-600">GitHub</a>
           <a href="https://www.linkedin.com/in/swarnim-khanal/" onClick={() => track("social_click",{network:"linkedin"})} className="hover:text-sky-600">LinkedIn</a>
-          <a href="mailto:swarnimkhanal7@gmail.com" onClick={() => track("social_click",{network:"email"})} className="hover:text-sky-600">Email</a>
+          <a href="mailto:swarnimkhanal72@gmail.com" onClick={() => track("social_click",{network:"email"})} className="hover:text-sky-600">Email</a>
         </div>
       </div>
     </footer>

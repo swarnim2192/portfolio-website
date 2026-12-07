@@ -5,7 +5,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'education', 'experience', 'skills', 'projects', 'contact'];
+      const sections = ['home', 'about', 'experience', 'education', 'skills', 'projects', 'contact'];
       const scrollPosition = window.scrollY + 200;
       
       // Check if we're at the bottom of the page
@@ -49,8 +49,8 @@ export default function Navbar() {
   const navLinks = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
-    { id: 'education', label: 'Education' },
     { id: 'experience', label: 'Experience' },
+    { id: 'education', label: 'Education' },
     { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
     { id: 'contact', label: 'Contact' }

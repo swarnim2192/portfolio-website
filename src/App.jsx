@@ -35,8 +35,8 @@ export default function App() {
           {/* Rest of the sections - constrained width */}
           <main className="max-w-6xl mx-auto px-4">
             <section id="about" className="pt-24"><About /></section>
-            <section id="education" className="pt-24"><Education /></section>
             <section id="experience" className="pt-24"><Experience /></section>
+            <section id="education" className="pt-24"><Education /></section>
             <section id="skills" className="pt-24"><Skills /></section>
             <section id="projects" className="pt-24"><Projects /></section>
             <section id="contact" className="pt-24"><Contact /></section>

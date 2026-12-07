@@ -5,7 +5,7 @@ export default function Hero() {
   const wrap = { hidden:{opacity:0}, show:{opacity:1, transition:{staggerChildren:0.08}} };
   const item = { hidden:{opacity:0, y:12}, show:{opacity:1, y:0, transition:{duration:0.5, ease:[0.22,1,0.36,1]}} };
 
-  const focus = ["AI & Machine Learning","Full-Stack Development","Data Analytics","Creative Technology"];
+  const focus = ["Java & Spring Boot","React & Angular","Microservices & Kafka","Cloud: AWS / Azure / GCP","AI-Assisted Development"];
   const interests = ["Music","Sketching","Football"];
 
   // Typewriter effect state
@@ -185,7 +185,7 @@ export default function Hero() {
         </motion.h1>
         
         <motion.p className="mt-4 text-lg text-slate-200 max-w-2xl mx-auto" variants={item}>
-          Senior CS Student, Full-Stack Developer & Physics TA — TXST
+          Senior Full Stack Software Engineer — Java/Spring Boot, React/Angular, Microservices, AWS/Azure
         </motion.p>
 
         <motion.div className="mt-8 flex items-center justify-center gap-4" variants={item}>
